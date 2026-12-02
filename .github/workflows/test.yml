@@ -12,7 +12,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           # Hosted runners only carry the newest patch release of each series,
-          # so ask for the latest 3.3.x rather than the exact pin in .ruby-version.
-          ruby-version: '3.3'
+          # so ask for the latest 4.0.x rather than the exact pin in .ruby-version.
+          ruby-version: '4.0'
           bundler-cache: true # runs bundle install and caches gems
       - run: bundle exec rake test
