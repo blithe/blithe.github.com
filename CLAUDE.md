@@ -16,7 +16,7 @@ Personal website for blitherocher.com — a Jekyll static site hosted on GitHub 
 
 ## Architecture
 
-- **Jekyll 4.4** with Ruby 3.3.6 (pinned in `.ruby-version`, read by the Gemfile); only plugin is `jekyll-feed`
+- **Jekyll 4.4** on Ruby 3.3 (the Gemfile allows any 3.3.x; `.ruby-version` selects 3.3.6 for local version managers, CI uses the latest 3.3.x); only plugin is `jekyll-feed`
 - Two layouts in `_layouts/`: `default.html` (full page shell with header/nav/footer) and `post.html` (identical structure, used for blog posts). Both layouts contain the complete HTML document including `<head>`, Google Analytics, header with navigation, and footer — they do not nest into each other despite their front matter suggesting otherwise.
 - Pages: `index.html` (about/bio), `blog.html` (post listing via Liquid loop), `resume.html`
 - Blog posts live in `_posts/` as HTML files (not Markdown) with `layout: post` front matter

@@ -8,8 +8,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
         with:
-          bundler-cache: true # reads .ruby-version, runs bundle install, caches gems
+          # Hosted runners only carry the newest patch release of each series,
+          # so ask for the latest 3.3.x rather than the exact pin in .ruby-version.
+          ruby-version: '3.3'
+          bundler-cache: true # runs bundle install and caches gems
       - run: bundle exec rake test
