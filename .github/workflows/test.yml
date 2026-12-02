@@ -1,0 +1,18 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          # Hosted runners only carry the newest patch release of each series,
+          # so ask for the latest 4.0.x rather than the exact pin in .ruby-version.
+          ruby-version: '4.0'
+          bundler-cache: true # runs bundle install and caches gems
+      - run: bundle exec rake test
